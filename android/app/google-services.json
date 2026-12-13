@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "974467482335",
+    "project_id": "remed-3015",
+    "storage_bucket": "remed-3015.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:974467482335:android:e59c99790f8d5fbeae5f6a",
+        "android_client_info": {
+          "package_name": "dev.appmob.rohim.remed_3015"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATSGQDGPzYcyp-QJdiToWkeCBXrYmMKUk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
