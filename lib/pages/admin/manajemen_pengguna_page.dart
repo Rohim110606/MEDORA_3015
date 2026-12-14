@@ -67,7 +67,7 @@ class _ManajemenPenggunaPageState extends State<ManajemenPenggunaPage> {
                 Text(user.email),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
-                  value: role,
+                  initialValue: role,
                   decoration: const InputDecoration(
                       labelText: 'Hak Akses (Peran)',
                       border: OutlineInputBorder()),
@@ -83,7 +83,7 @@ class _ManajemenPenggunaPageState extends State<ManajemenPenggunaPage> {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: status,
+                  initialValue: status,
                   decoration: const InputDecoration(
                       labelText: 'Status Akun', border: OutlineInputBorder()),
                   items: const [

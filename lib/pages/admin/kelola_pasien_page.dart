@@ -76,7 +76,7 @@ class _KelolaPasienPageState extends State<KelolaPasienPage> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: DropdownButtonFormField<String>(
-                  value: pilihan.contains(nilai) ? nilai : pilihan.first,
+                  initialValue: pilihan.contains(nilai) ? nilai : pilihan.first,
                   decoration: InputDecoration(
                       labelText: label, border: const OutlineInputBorder()),
                   items: pilihan

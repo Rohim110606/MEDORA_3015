@@ -80,7 +80,7 @@ class _FormPerawatPageState extends State<FormPerawatPage> {
                     ? 'Email tidak valid'
                     : null),
             DropdownButtonFormField<String>(
-              value: _unit,
+              initialValue: _unit,
               decoration: const InputDecoration(
                   labelText: 'Unit Tugas', border: OutlineInputBorder()),
               items: _daftarUnit

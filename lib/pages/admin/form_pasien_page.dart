@@ -120,7 +120,7 @@ class _FormPasienPageState extends State<FormPasienPage> {
               onTap: _pilihTanggal,
             ),
             DropdownButtonFormField<String>(
-              value: _jenisKelamin,
+              initialValue: _jenisKelamin,
               decoration: const InputDecoration(
                   labelText: 'Jenis Kelamin', border: OutlineInputBorder()),
               items: const [
@@ -132,7 +132,7 @@ class _FormPasienPageState extends State<FormPasienPage> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: _golonganDarah,
+              initialValue: _golonganDarah,
               decoration: const InputDecoration(
                   labelText: 'Golongan Darah', border: OutlineInputBorder()),
               items: const [

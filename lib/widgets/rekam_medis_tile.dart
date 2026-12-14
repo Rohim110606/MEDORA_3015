@@ -36,7 +36,7 @@ class RekamMedisTile extends StatelessWidget {
           width: 46,
           height: 46,
           decoration: BoxDecoration(
-            color: warna.withOpacity(0.14),
+            color: warna.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(15),
           ),
           child: Icon(Icons.medical_information, color: warna, size: 26),

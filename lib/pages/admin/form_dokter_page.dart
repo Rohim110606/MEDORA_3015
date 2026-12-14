@@ -95,7 +95,7 @@ class _FormDokterPageState extends State<FormDokterPage> {
                     ? 'Email tidak valid'
                     : null),
             DropdownButtonFormField<String>(
-              value: _spesialisasi,
+              initialValue: _spesialisasi,
               decoration: const InputDecoration(
                   labelText: 'Spesialisasi Dokter',
                   border: OutlineInputBorder()),

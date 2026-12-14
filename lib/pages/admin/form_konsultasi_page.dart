@@ -165,7 +165,7 @@ class _FormKonsultasiPageState extends State<FormKonsultasiPage> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: DropdownButtonFormField<String>(
-        value: nilai,
+        initialValue: nilai,
         decoration: InputDecoration(
             labelText: label, border: const OutlineInputBorder()),
         items: items

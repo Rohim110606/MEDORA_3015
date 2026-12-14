@@ -205,7 +205,6 @@ class _DataAdministrasiPageState extends State<DataAdministrasiPage> {
   }
 }
 
-
 /// Form jadwal dokter: dokter/poli/ruangan/hari dipilih dari
 /// data terdaftar dan jam dipilih, lalu dicek tabrakannya
 /// dengan ruangan/dokter lain sebelum disimpan.
@@ -229,7 +228,13 @@ class _DialogJadwalState extends State<_DialogJadwal> {
   String? _error;
 
   static const _hariPilihan = [
-    'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'
+    'Senin',
+    'Selasa',
+    'Rabu',
+    'Kamis',
+    'Jumat',
+    'Sabtu',
+    'Minggu'
   ];
 
   @override
@@ -318,10 +323,10 @@ class _DialogJadwalState extends State<_DialogJadwal> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: DropdownButtonFormField<String>(
-        value: nilai,
+        initialValue: nilai,
         isExpanded: true,
-        decoration:
-            InputDecoration(labelText: label, border: const OutlineInputBorder()),
+        decoration: InputDecoration(
+            labelText: label, border: const OutlineInputBorder()),
         items: [
           for (final p in daftar) DropdownMenuItem(value: p, child: Text(p))
         ],
@@ -333,7 +338,8 @@ class _DialogJadwalState extends State<_DialogJadwal> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.awal == null ? 'Tambah Jadwal Dokter' : 'Ubah Jadwal Dokter'),
+      title: Text(
+          widget.awal == null ? 'Tambah Jadwal Dokter' : 'Ubah Jadwal Dokter'),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           _pilih('Nama Dokter', _dokter, _namaDokter,
@@ -346,10 +352,11 @@ class _DialogJadwalState extends State<_DialogJadwal> {
                   labelText: 'Spesialisasi', border: OutlineInputBorder()),
             ),
           ),
-          _pilih('Poli', _poli,
-              widget.klinik.poli.map((e) => e.nama).toList(),
+          _pilih('Poli', _poli, widget.klinik.poli.map((e) => e.nama).toList(),
               (v) => setState(() => _poli = v)),
-          _pilih('Ruangan', _ruangan,
+          _pilih(
+              'Ruangan',
+              _ruangan,
               widget.klinik.ruangan.map((e) => e.nama).toList(),
               (v) => setState(() => _ruangan = v)),
           _pilih('Hari', _hari, _hariPilihan,

@@ -66,49 +66,51 @@ class KepalaBagian extends StatelessWidget {
         ),
       ),
       child: Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(
-          colors: [scheme.primary, scheme.tertiary],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+        width: double.infinity,
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: LinearGradient(
+            colors: [scheme.primary, scheme.tertiary],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
         ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: scheme.onPrimary.withOpacity(0.18),
-              borderRadius: BorderRadius.circular(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: scheme.onPrimary.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child:
+                  ikonWidget ?? Icon(icon, color: scheme.onPrimary, size: 30),
             ),
-            child: ikonWidget ?? Icon(icon, color: scheme.onPrimary, size: 30),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  judul,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: scheme.onPrimary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  keterangan,
-                  style: TextStyle(color: scheme.onPrimary.withOpacity(0.92)),
-                ),
-              ],
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    judul,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: scheme.onPrimary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    keterangan,
+                    style: TextStyle(
+                        color: scheme.onPrimary.withValues(alpha: 0.92)),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
@@ -190,7 +192,7 @@ class KartuInfo extends StatelessWidget {
       width: ukuran,
       height: ukuran,
       decoration: BoxDecoration(
-        color: _warna.withOpacity(0.14),
+        color: _warna.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(ukuran * 0.32),
       ),
       child: Icon(icon, color: _warna, size: ukuran * 0.55),
@@ -201,7 +203,7 @@ class KartuInfo extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: _warna.withOpacity(0.14),
+        color: _warna.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
