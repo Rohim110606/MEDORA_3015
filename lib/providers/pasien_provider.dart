@@ -69,7 +69,7 @@ class PasienProvider extends ChangeNotifier {
     // No. RM-nya tetap sama, dicocokkan lewat email akun login.
     if (email.trim().isNotEmpty) {
       await muat();
-      final lama = cariEmail(email);
+      final lama = _cariEmailTermasukDihapus(email);
       if (lama != null) {
         final dilengkapi = lama.copyWith(
           nama: nama.isEmpty ? lama.nama : nama,
@@ -90,6 +90,10 @@ class PasienProvider extends ChangeNotifier {
               : perawatPenanggung,
           jadwalKontrol:
               jadwalKontrol.isEmpty ? lama.jadwalKontrol : jadwalKontrol,
+          // Pasien yang pernah dihapus admin diaktifkan kembali
+          // sebagai data yang sama (id dan No. RM tetap), bukan
+          // dibuatkan data kedua untuk email yang sama.
+          status: 'Aktif',
         );
         await simpanPerubahan(dilengkapi);
         return dilengkapi;
@@ -162,13 +166,29 @@ class PasienProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Admin menghapus data pasien sesuai kebijakan.
-  Future<void> hapus(Pasien pasien) async {
-    if (pasien.id < 0) {
-      await _store.hapus(pasien.id);
-    } else {
-      await _store.tambah(pasien.copyWith(status: 'Dihapus'));
+  /// Data pasien dengan email ini termasuk yang sudah dihapus
+  /// admin, untuk mengaktifkan kembali data yang sama.
+  Pasien? _cariEmailTermasukDihapus(String email) {
+    final idsLokal = _lokal.map((e) => e.id).toSet();
+    final semua = [
+      ..._lokal,
+      ..._dariApi.where((e) => !idsLokal.contains(e.id)),
+    ];
+    for (final pasien in semua) {
+      if (pasien.email.toLowerCase() == email.trim().toLowerCase()) {
+        return pasien;
+      }
     }
+    return null;
+  }
+
+  /// Admin menghapus data pasien sesuai kebijakan. Data tidak
+  /// dibuang permanen melainkan ditandai 'Dihapus' agar tidak
+  /// tampil di daftar, No. RM-nya tidak dipakai ulang, dan bila
+  /// pasien yang sama didaftarkan lagi dengan email yang sama,
+  /// data lama ini yang diaktifkan kembali (tidak dobel).
+  Future<void> hapus(Pasien pasien) async {
+    await _store.tambah(pasien.copyWith(status: 'Dihapus'));
     _lokal = await _store.tampil();
     notifyListeners();
   }

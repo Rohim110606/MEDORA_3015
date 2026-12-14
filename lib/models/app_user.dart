@@ -29,9 +29,12 @@ class AppUser {
   /// Khusus perawat: unit/ruangan tugasnya.
   final String unit;
 
-  /// 'Aktif' | 'Nonaktif' — diatur admin.
+  /// 'Aktif' | 'Nonaktif' | 'Dihapus' — diatur admin. Status
+  /// 'Dihapus' adalah penanda akun pasien yang datanya dihapus
+  /// admin: tidak tampil di Manajemen Pengguna dan tidak bisa
+  /// masuk, tetapi emailnya tetap satu akun bila diaktifkan lagi.
   final String status;
-  bool get aktif => status != 'Nonaktif';
+  bool get aktif => status == 'Aktif';
 
   /// Nama yang ditampilkan di aplikasi: nama lama yang masih
   /// memuat REMED ditampilkan sebagai MEDORA.
